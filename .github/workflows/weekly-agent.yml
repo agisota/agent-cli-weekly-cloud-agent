@@ -1,0 +1,35 @@
+name: Weekly agent CLI version report
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check cloud agent
+        run: npm run check
+
+      - name: Write report
+        run: npm run report
+
+      - name: Commit report
+        run: |
+          git config user.name "agent-cli-weekly-cloud-agent"
+          git config user.email "agent-cli-weekly-cloud-agent@users.noreply.github.com"
+          git add reports/latest.json reports/latest.md reports/history
+          git commit -m "Update weekly agent CLI cloud report" || exit 0
+          git push

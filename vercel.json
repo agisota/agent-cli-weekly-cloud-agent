@@ -1,0 +1,14 @@
+{
+  "crons": [
+    {
+      "path": "/api/weekly-agent",
+      "schedule": "0 6 * * 1"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/weekly-agent"
+    }
+  ]
+}
